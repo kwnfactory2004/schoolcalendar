@@ -146,6 +146,7 @@ header{position:sticky;top:0;z-index:30;background:var(--g);color:#fff;backgroun
 header{padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 body{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
 </style>
+<style id="logo-cover">html::before{content:"";position:fixed;inset:0;background:#fff;z-index:9400;animation:logo-cover-off 0s linear 4s forwards}@keyframes logo-cover-off{to{visibility:hidden}}@media (prefers-reduced-motion:reduce){html::before{display:none}}</style>
 </head>
 <body>
 <header>
@@ -987,5 +988,6 @@ body{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
             });
         }
     </script>
+<script type="module" src="./logo-arrival.js"></script>
 </body>
 </html>

@@ -1,11 +1,14 @@
 // TimeGrid(時間割)Service Worker
 // 時間割を更新したら CACHE_VERSION の数字を上げると、確実に新しいキャッシュへ切り替わります。
-const CACHE_VERSION = 'v12';
+const CACHE_VERSION = 'v13';
 const CACHE_NAME = `timegrid-${CACHE_VERSION}`;
 const PRECACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './logo-arrival.js',
+  './logo-intro.js',
+  './logo-sprites.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
