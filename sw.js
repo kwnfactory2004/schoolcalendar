@@ -1,10 +1,12 @@
 // TimeGrid(時間割)Service Worker
 // 時間割を更新したら CACHE_VERSION の数字を上げると、確実に新しいキャッシュへ切り替わります。
-const CACHE_VERSION = 'v14';
+const CACHE_VERSION = 'v15';
 const CACHE_NAME = `timegrid-${CACHE_VERSION}`;
 const PRECACHE = [
   './',
   './index.html',
+  './today.html',
+  './today.webmanifest',
   './manifest.webmanifest',
   './logo-arrival.js',
   './logo-intro.js',
@@ -43,16 +45,21 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.endsWith('.mp4')) return;
 
   // ページ本体:ネット優先(最新の時間割を表示)、圏外ならキャッシュ
+  // today.html(今日の予定)は別のページなので、控えも分けて持つ
   if (req.mode === 'navigate') {
+    const page = url.pathname.endsWith('/today.html') ? './today.html' : './index.html';
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+          // エラーページ(404・5xx)で、圏外用の控えを上書きしない
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(page, copy));
+          }
           return res;
         })
         .catch(() =>
-          caches.match('./index.html').then((res) => res || caches.match('./'))
+          caches.match(page).then((res) => res || caches.match('./'))
         )
     );
     return;
